@@ -7,7 +7,7 @@ const WA_PHONE = "212664223627";
 const WA_BASE = `https://wa.me/${WA_PHONE}`;
 
 /* Fiche Google Maps de la boutique (lien direct vers l'établissement) */
-const GOOGLE_RATING_URL = "https://maps.google.com/?cid=6206471926360403712";
+const GOOGLE_RATING_URL = "https://search.google.com/local/writereview?placeid=ChIJ2VbZ7IHTpw0RAG8lb1XRIVY";
 
 function waLink(text: string) {
   return `${WA_BASE}?text=${encodeURIComponent(text)}`;
