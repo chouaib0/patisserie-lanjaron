@@ -6,12 +6,8 @@ import Image from "next/image";
 const WA_PHONE = "212664223627";
 const WA_BASE = `https://wa.me/${WA_PHONE}`;
 
-/* Hébergement des photos du catalogue.
-   Les fichiers existent aussi dans public/images/ du dépôt ; les URL absolues
-   servent les images tant que les binaires ne sont pas versionnés dans le dépôt.
-   Remettre IMG_BASE à "" pour revenir aux chemins locaux. */
-const IMG_BASE = "https://lanjaron-images-097z.zai-ai.site/assets";
-const img = (p: string) => `${IMG_BASE}${p}`;
+/* Fiche Google Maps de la boutique (lien direct vers l'établissement) */
+const GOOGLE_RATING_URL = "https://maps.google.com/?cid=6206471926360403712";
 
 function waLink(text: string) {
   return `${WA_BASE}?text=${encodeURIComponent(text)}`;
@@ -49,24 +45,24 @@ const CATALOG: CatalogCategory[] = [
     label: "Gâteaux & entremets",
     note: "Nos créations signature, préparées chaque jour",
     items: [
-      { name: "Gâteau rocher chocolat", desc: "Croustillant chocolat" , image: "/images/gen-rocher-chocolat.jpg"},
-      { name: "Gâteau citron meringué", desc: "Crème citron acidulée & meringue italienne", image: "/images/ig-citron-meringue.jpg", photo: true },
-      { name: "Gâteau citronné meringué", desc: "La variante généreuse de la maison" , image: "/images/ig-citron-meringue.jpg"},
-      { name: "Gâteau citron meuring", desc: "Citron & meringue légère" , image: "/images/ig-citron-meringue.jpg"},
-      { name: "Tarte citron / framboise / fraise", desc: "Selon la saison", image: "/images/ig-tartelettes.jpg", photo: true },
-      { name: "Gâteau trois chocolats", desc: "Noir, lait, blanc" , image: "/images/gen-trois-chocolats.jpg"},
-      { name: "Gâteau noisette caramel", desc: "Noisettes caramélisées" , image: "/images/gen-noisette-caramel.jpg"},
-      { name: "Gâteau noisettes caramel", desc: "Le grand format" , image: "/images/gen-noisette-caramel.jpg"},
-      { name: "Gâteau framboise", desc: "Framboise fraîche" , image: "/images/gen-gateau-framboise.jpg"},
-      { name: "Gâteau framboise croquant", desc: "Croustillant & framboise" , image: "/images/gen-framboise-croquant.jpg"},
-      { name: "Gâteau fourée noir beldi", desc: "Fourrage chocolat noir, recette beldi" , image: "/images/gen-fourree-noir.jpg"},
-      { name: "Gâteau fourée noir", desc: "Fourrage chocolat noir" , image: "/images/gen-fourree-noir.jpg"},
-      { name: "Trompe l'œil", desc: "Créations illusion de la maison", image: "/images/ig-trompe-oeil-cafe.jpg", photo: true },
-      { name: "Trompé l'œil café", desc: "Le grain de café en pâtisserie" , image: "/images/gen-trompe-oeil-cafe.jpg"},
-      { name: "Cheesecake lotus", desc: "Crème onctueuse & biscuit Lotus" , image: "/images/gen-cheesecake-lotus.jpg"},
-      { name: "Tiramisu café", desc: "Mascarpone & café", image: "/images/gen-tiramisu-cafe.jpg" },
-      { name: "Cookie pistache caramel", desc: "Pistache & caramel coulant", image: "/images/gen-cookie-pistache.jpg" },
-      { name: "Gâteau personnalisée", desc: "Sur commande : message, thème, photo" , image: "/images/gen-gateau-perso.jpg"},
+      { name: "Gâteau rocher chocolat", desc: "Croustillant chocolat" , image: "/images/gen-rocher-chocolat.webp"},
+      { name: "Gâteau citron meringué", desc: "Crème citron acidulée & meringue italienne", image: "/images/ig-citron-meringue.webp", photo: true },
+      { name: "Gâteau citronné meringué", desc: "La variante généreuse de la maison" , image: "/images/ig-citron-meringue.webp"},
+      { name: "Gâteau citron meuring", desc: "Citron & meringue légère" , image: "/images/ig-citron-meringue.webp"},
+      { name: "Tarte citron / framboise / fraise", desc: "Selon la saison", image: "/images/ig-tartelettes.webp", photo: true },
+      { name: "Gâteau trois chocolats", desc: "Noir, lait, blanc" , image: "/images/gen-trois-chocolats.webp"},
+      { name: "Gâteau noisette caramel", desc: "Noisettes caramélisées" , image: "/images/gen-noisette-caramel.webp"},
+      { name: "Gâteau noisettes caramel", desc: "Le grand format" , image: "/images/gen-noisette-caramel.webp"},
+      { name: "Gâteau framboise", desc: "Framboise fraîche" , image: "/images/gen-gateau-framboise.webp"},
+      { name: "Gâteau framboise croquant", desc: "Croustillant & framboise" , image: "/images/gen-framboise-croquant.webp"},
+      { name: "Gâteau fourée noir beldi", desc: "Fourrage chocolat noir, recette beldi" , image: "/images/gen-fourree-noir.webp"},
+      { name: "Gâteau fourée noir", desc: "Fourrage chocolat noir" , image: "/images/gen-fourree-noir.webp"},
+      { name: "Trompe l'œil", desc: "Créations illusion de la maison", image: "/images/ig-trompe-oeil-cafe.webp", photo: true },
+      { name: "Trompé l'œil café", desc: "Le grain de café en pâtisserie" , image: "/images/gen-trompe-oeil-cafe.webp"},
+      { name: "Cheesecake lotus", desc: "Crème onctueuse & biscuit Lotus" , image: "/images/gen-cheesecake-lotus.webp"},
+      { name: "Tiramisu café", desc: "Mascarpone & café", image: "/images/gen-tiramisu-cafe.webp" },
+      { name: "Cookie pistache caramel", desc: "Pistache & caramel coulant", image: "/images/gen-cookie-pistache.webp" },
+      { name: "Gâteau personnalisée", desc: "Sur commande : message, thème, photo" , image: "/images/gen-gateau-perso.webp"},
     ],
   },
   {
@@ -74,11 +70,11 @@ const CATALOG: CatalogCategory[] = [
     label: "Traiteur & plats marocains",
     note: "Les grands classiques, à commander la veille",
     items: [
-      { name: "Rfissa trid", desc: "Trid fin, lentilles & fenugrec" , image: "/images/gen-rfissa.jpg"},
-      { name: "Seffa prestige", desc: "Vermicelle sucré aux amandes" , image: "/images/gen-seffa.jpg"},
-      { name: "Couscous tfaya", desc: "Oignons confits & raisins secs" , image: "/images/gen-couscous-tfaya.jpg"},
-      { name: "Pastilla prestige", desc: "La pastilla de fête" , image: "/images/gen-pastilla-prestige.jpg"},
-      { name: "Pastilla poulet prestige", desc: "Poulet fondant, amandes — jusqu'à 12 personnes", image: "/images/ig-pastilla-poulet.jpg", photo: true },
+      { name: "Rfissa trid", desc: "Trid fin, lentilles & fenugrec" , image: "/images/gen-rfissa.webp"},
+      { name: "Seffa prestige", desc: "Vermicelle sucré aux amandes" , image: "/images/gen-seffa.webp"},
+      { name: "Couscous tfaya", desc: "Oignons confits & raisins secs" , image: "/images/gen-couscous-tfaya.webp"},
+      { name: "Pastilla prestige", desc: "La pastilla de fête" , image: "/images/gen-pastilla-prestige.webp"},
+      { name: "Pastilla poulet prestige", desc: "Poulet fondant, amandes — jusqu'à 12 personnes", image: "/images/ig-pastilla-poulet.webp", photo: true },
     ],
   },
   {
@@ -86,18 +82,18 @@ const CATALOG: CatalogCategory[] = [
     label: "Salé & apéritif",
     note: "Bouchées et pièces pour vos tables de fête",
     items: [
-      { name: "Plateau salé 48 pièces", desc: "Assortiment apéritif", image: "/images/ig-plateau-sale.jpg", photo: true },
-      { name: "Plateau prestige salé", desc: "Sélection haut de gamme" , image: "/images/ig-plateau-sale-2.jpg", photo: true},
-      { name: "Panini simple moyen", desc: "Sandwich grillé" , image: "/images/gen-panini.jpg"},
-      { name: "Panini pavo moyen", desc: "Poulet & avocat" , image: "/images/gen-panini-pavo.jpg"},
-      { name: "Panini mini", desc: "Format apéritif" , image: "/images/gen-panini-mini.jpg"},
-      { name: "Burger", desc: "Mini-burgers maison" , image: "/images/gen-burger.jpg"},
-      { name: "Pizza thon", desc: "Pâte maison" , image: "/images/gen-pizza-thon.jpg"},
-      { name: "Pizza viande hachée", desc: "Pâte maison" , image: "/images/gen-pizza-viande.jpg"},
-      { name: "Pizza individuelle", desc: "Format solo" , image: "/images/gen-pizza-individuelle.jpg"},
-      { name: "Fond de quiche (3 dimensions)", desc: "Prêt à garnir" , image: "/images/gen-quiche-fond.jpg"},
-      { name: "Fond quiche complet", desc: "Garni maison" , image: "/images/gen-quiche-complete.jpg"},
-      { name: "Patte pizza complet", desc: "Pizza garnie complète" , image: "/images/gen-patte-pizza.jpg"},
+      { name: "Plateau salé 48 pièces", desc: "Assortiment apéritif", image: "/images/ig-plateau-sale.webp", photo: true },
+      { name: "Plateau prestige salé", desc: "Sélection haut de gamme" , image: "/images/ig-plateau-sale-2.webp", photo: true},
+      { name: "Panini simple moyen", desc: "Sandwich grillé" , image: "/images/gen-panini.webp"},
+      { name: "Panini pavo moyen", desc: "Poulet & avocat" , image: "/images/gen-panini-pavo.webp"},
+      { name: "Panini mini", desc: "Format apéritif" , image: "/images/gen-panini-mini.webp"},
+      { name: "Burger", desc: "Mini-burgers maison" , image: "/images/gen-burger.webp"},
+      { name: "Pizza thon", desc: "Pâte maison" , image: "/images/gen-pizza-thon.webp"},
+      { name: "Pizza viande hachée", desc: "Pâte maison" , image: "/images/gen-pizza-viande.webp"},
+      { name: "Pizza individuelle", desc: "Format solo" , image: "/images/gen-pizza-individuelle.webp"},
+      { name: "Fond de quiche (3 dimensions)", desc: "Prêt à garnir" , image: "/images/gen-quiche-fond.webp"},
+      { name: "Fond quiche complet", desc: "Garni maison" , image: "/images/gen-quiche-complete.webp"},
+      { name: "Patte pizza complet", desc: "Pizza garnie complète" , image: "/images/gen-patte-pizza.webp"},
     ],
   },
   {
@@ -105,14 +101,14 @@ const CATALOG: CatalogCategory[] = [
     label: "Boulangerie & viennoiserie",
     note: "Sortis du four chaque matin",
     items: [
-      { name: "Pain au lait", desc: "Molesseux, comme au petit-déj", image: "/images/ig-pain-au-lait.jpg", photo: true },
-      { name: "Mini pain au lait pavot", desc: "Graines de pavot" , image: "/images/gen-mini-pain-pavot.jpg"},
-      { name: "Croissant fourée", desc: "Fourrage généreux" , image: "/images/gen-croissant-fourre.jpg"},
-      { name: "Mini plateau brownie", desc: "Carrés fondants" , image: "/images/gen-mini-brownies.jpg"},
-      { name: "Kaak beldi", desc: "Sésame & anis, tradition", image: "/images/ig-kaak-beldi.jpg", photo: true },
-      { name: "Plateau chouquette", desc: "Chouquettes croustillantes" , image: "/images/gen-chouquette.jpg"},
-      { name: "Éclaire chocolat au lait", desc: "Pâte à choux & ganache" , image: "/images/gen-eclair.jpg"},
-      { name: "Fond de tarte sucré", desc: "Prêt à garnir" , image: "/images/gen-fond-tarte.jpg"},
+      { name: "Pain au lait", desc: "Molesseux, comme au petit-déj", image: "/images/ig-pain-au-lait.webp", photo: true },
+      { name: "Mini pain au lait pavot", desc: "Graines de pavot" , image: "/images/gen-mini-pain-pavot.webp"},
+      { name: "Croissant fourée", desc: "Fourrage généreux" , image: "/images/gen-croissant-fourre.webp"},
+      { name: "Mini plateau brownie", desc: "Carrés fondants" , image: "/images/gen-mini-brownies.webp"},
+      { name: "Kaak beldi", desc: "Sésame & anis, tradition", image: "/images/ig-kaak-beldi.webp", photo: true },
+      { name: "Plateau chouquette", desc: "Chouquettes croustillantes" , image: "/images/gen-chouquette.webp"},
+      { name: "Éclaire chocolat au lait", desc: "Pâte à choux & ganache" , image: "/images/gen-eclair.webp"},
+      { name: "Fond de tarte sucré", desc: "Prêt à garnir" , image: "/images/gen-fond-tarte.webp"},
     ],
   },
   {
@@ -120,10 +116,10 @@ const CATALOG: CatalogCategory[] = [
     label: "Douceurs marocaines",
     note: "Faites main, un peu de douceur, beaucoup de tradition",
     items: [
-      { name: "Plateau gâteau marocain", desc: "Assortiment traditionnel", image: "/images/douceurs.jpg", photo: true },
-      { name: "Plateau prestige amande", desc: "Douceurs aux amandes" , image: "/images/gen-plateau-amande.jpg"},
-      { name: "Plateau prestige amande pack à remplir", desc: "Pack gourmand à composer" , image: "/images/gen-pack-amande.jpg"},
-      { name: "Mini plateau prestige", desc: "Assortiment découverte" , image: "/images/gen-mini-plateau-prestige.jpg"},
+      { name: "Plateau gâteau marocain", desc: "Assortiment traditionnel", image: "/images/douceurs.webp", photo: true },
+      { name: "Plateau prestige amande", desc: "Douceurs aux amandes" , image: "/images/gen-plateau-amande.webp"},
+      { name: "Plateau prestige amande pack à remplir", desc: "Pack gourmand à composer" , image: "/images/gen-pack-amande.webp"},
+      { name: "Mini plateau prestige", desc: "Assortiment découverte" , image: "/images/gen-mini-plateau-prestige.webp"},
     ],
   },
   {
@@ -131,11 +127,11 @@ const CATALOG: CatalogCategory[] = [
     label: "Créations signature",
     note: "Les stars de notre Instagram — @patisserie_lanjaron",
     items: [
-      { name: "Fondant au chocolat", desc: "Cœur coulant, chantilly maison", image: "/images/ig-fondant.jpg", photo: true },
-      { name: "Opéra « version Lanjaron »", desc: "Café & chocolat, notre signature depuis 1968", image: "/images/ig-opera.jpg", photo: true },
-      { name: "Mille-feuille framboise", desc: "Feuilletage croustillant & framboise", image: "/images/ig-millefeuille-framboise.jpg", photo: true },
-      { name: "Pastilla poisson prestige", desc: "399 DH (30 cm) · 599 DH (36 cm) · 799 DH (40 cm) · 999 DH (45 cm)", image: "/images/ig-pastilla-poisson.jpg", photo: true },
-      { name: "Verrines 4 saveurs", desc: "Framboise, chocolat, citron, lotus", image: "/images/gen-verrines.jpg" },
+      { name: "Fondant au chocolat", desc: "Cœur coulant, chantilly maison", image: "/images/ig-fondant.webp", photo: true },
+      { name: "Opéra « version Lanjaron »", desc: "Café & chocolat, notre signature depuis 1968", image: "/images/ig-opera.webp", photo: true },
+      { name: "Mille-feuille framboise", desc: "Feuilletage croustillant & framboise", image: "/images/ig-millefeuille-framboise.webp", photo: true },
+      { name: "Pastilla poisson prestige", desc: "399 DH (30 cm) · 599 DH (36 cm) · 799 DH (40 cm) · 999 DH (45 cm)", image: "/images/ig-pastilla-poisson.webp", photo: true },
+      { name: "Verrines 4 saveurs", desc: "Framboise, chocolat, citron, lotus", image: "/images/gen-verrines.webp" },
     ],
   },
 ];
@@ -295,7 +291,7 @@ export default function Site() {
       {/* ============ HERO ============ */}
       <header className="relative min-h-[78vh] flex items-center overflow-hidden">
         <Image
-          src="/images/hero.jpg"
+          src="/images/hero.webp"
           alt="Vitrine de la Pâtisserie Lanjaron"
           fill
           priority
@@ -457,7 +453,7 @@ export default function Site() {
                           type="button"
                           onClick={() =>
                             item.image &&
-                            setLightbox({ src: img(item.image), name: item.name, desc: item.desc })
+                            setLightbox({ src: item.image, name: item.name, desc: item.desc })
                           }
                           className={`relative aspect-[4/3] w-full overflow-hidden block ${
                             item.image ? "cursor-zoom-in" : "cursor-default"
@@ -466,7 +462,7 @@ export default function Site() {
                         >
                           {item.image ? (
                             <Image
-                              src={img(item.image)}
+                              src={item.image}
                               alt={item.name}
                               fill
                               className="object-cover card-zoom"
@@ -567,7 +563,7 @@ export default function Site() {
             <Reveal>
               <div className="map-frame">
                 <Image
-                  src="/images/ftour.jpg"
+                  src="/images/ftour.webp"
                   alt="Sélection salée spéciale ftour"
                   width={1344}
                   height={768}
@@ -632,7 +628,7 @@ export default function Site() {
           <Reveal>
             <div className="map-frame">
               <Image
-                src="/images/buffet.jpg"
+                src="/images/buffet.webp"
                 alt="Buffet de pâtisserie de mariage"
                 width={1344}
                 height={768}
@@ -754,6 +750,14 @@ export default function Site() {
               >
                 OpenStreetMap
               </a>
+              <a
+                href={GOOGLE_RATING_URL}
+                target="_blank"
+                rel="noopener"
+                className="font-ui font-bold border-[1.5px] border-gold text-gold hover:bg-gold hover:text-dark btn-anim rounded-full px-6 py-3 text-[.88rem]"
+              >
+                ★ Avis Google
+              </a>
             </div>
           </Reveal>
           <Reveal delay={120}>
@@ -774,6 +778,45 @@ export default function Site() {
         </div>
       </section>
 
+      {/* ============ VOTRE AVIS GOOGLE ============ */}
+      <section id="avis" className="py-16 px-5">
+        <div className="max-w-[860px] mx-auto">
+          <Reveal>
+            <div className="card-shadow bg-white rounded-2xl border border-gold/35 p-8 text-center">
+              <span className="kicker font-ui text-gold text-[clamp(.6rem,2.4vw,.8rem)]">
+                Votre avis
+              </span>
+              <h2 className="text-[clamp(1.6rem,5.5vw,2.4rem)] mt-2">
+                Vous avez aimé&nbsp;?
+              </h2>
+              <span className="section-divider" aria-hidden="true" />
+              <p
+                className="font-ui text-gold text-[clamp(1.4rem,5vw,1.9rem)] tracking-[.18em] leading-none mt-1"
+                aria-hidden="true"
+              >
+                ★★★★★
+              </p>
+              <p className="text-muted italic text-[clamp(.85rem,3vw,1rem)] mt-3 mb-6 max-w-[540px] mx-auto">
+                Quelques secondes pour vous, un immense soutien pour notre
+                maison de famille : laissez un avis sur Google Maps et aidez
+                d&apos;autres gourmands à nous trouver.
+              </p>
+              <a
+                href={GOOGLE_RATING_URL}
+                target="_blank"
+                rel="noopener"
+                className="font-ui font-bold inline-block bg-gold hover:opacity-90 btn-anim text-dark rounded-full px-7 py-3.5 text-[clamp(.9rem,3.5vw,1.05rem)] shadow-[0_6px_18px_rgba(0,0,0,.15)]"
+              >
+                ★ Laisser un avis sur Google Maps
+              </a>
+              <p className="font-ui text-[.72rem] text-muted mt-4">
+                Merci d&apos;avance — chaque avis compte énormément pour nous.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ============ FOOTER ============ */}
       <footer className="bg-[#1A0F09] text-[#B7A895] text-center py-7 px-4 font-ui text-[.8rem]">
         <p>
@@ -782,6 +825,16 @@ export default function Site() {
         </p>
         <p className="mt-2">
           Pâtisserie · Boulangerie · Chocolaterie · Glacerie · Traiteur
+        </p>
+        <p className="mt-2">
+          <a
+            href={GOOGLE_RATING_URL}
+            target="_blank"
+            rel="noopener"
+            className="text-gold underline decoration-gold/60 hover:text-white transition-colors"
+          >
+            ★ Laisser un avis sur Google Maps
+          </a>
         </p>
       </footer>
 
