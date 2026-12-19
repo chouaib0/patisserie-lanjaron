@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const ASSET_BASE = "https://lanjaron-images-097z.zai-ai.site/assets/images";
+const ASSET_BASE = "https://lanjaron-assets-k0wk.zai-ai.site/assets/images";
 const TARGET_DIR = path.join(process.cwd(), "public", "images");
 
 const FILES = {
@@ -50,7 +50,7 @@ const FILES = {
   "gen-trois-chocolats.webp": "635a71760c2a931b180a24eb9b2f86f3de9b809eeabc6b31ed4784270345ae54",
   "gen-trompe-oeil-cafe.webp": "7e4dba5bb729ad9f3587062d36e55589fad16c6e6f0a97d10444692f0a4984b5",
   "gen-verrines.webp": "d6a7a3f7d1c6984059d6297fcbdc047814a06e51d79cd332f2c615ef5f11a2d3",
-  "hero.webp": "630bbf48bdceed26c8f7a10a751056b5f474924b28ae2a2fc6d921a88fe0e113",
+  "hero.webp": "bac683e6749c19a1aad7caeaa32b240ee59b3b37785ac34631887cb5af66ccf3",
   "ig-citron-meringue.webp": "0b83a4cf9cbe4447b01b0c9017e232d27fbbb576ae7e599c663b2a469737ec5f",
   "ig-fondant.webp": "44da0593605713c77fe35f0d4b1d1514ea687b95e1e0c3313c690111638cdff4",
   "ig-kaak-beldi.webp": "5e9c53010e98891088145047fa697f5e424535509e9d62fca8050611b99ff662",
