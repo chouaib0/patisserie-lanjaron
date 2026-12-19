@@ -292,7 +292,7 @@ export default function Site() {
       <header className="relative min-h-[78vh] flex items-center overflow-hidden">
         <Image
           src="/images/hero.webp"
-          alt="Vitrine de la Pâtisserie Lanjaron"
+          alt="Mille-feuille à la framboise — vitrine de la Pâtisserie Lanjaron"
           fill
           priority
           className="object-cover ken-burns"
@@ -302,7 +302,7 @@ export default function Site() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(rgba(30,18,10,.78),rgba(30,18,10,.55))",
+              "linear-gradient(100deg, rgba(30,18,10,.88) 0%, rgba(30,18,10,.62) 45%, rgba(30,18,10,.38) 100%)",
           }}
         />
         <div className="relative z-10 max-w-[1080px] mx-auto w-full px-5 py-16">
