@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF6EE;
+  --color-creamtext: #EDE4D8;
+  --color-brown: #3E2A1E;
+  --color-dark: #241610;
+  --color-gold: #C9A227;
+  --color-muted: #7A6A5C;
+  --color-wa: #25D366;
+  --color-dashed: #E4D9C8;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-dark);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.kicker {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.gold-border-text {
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  letter-spacing: 0.25em;
+}
+
+.card-shadow {
+  box-shadow: 0 8px 24px rgba(60, 40, 20, 0.1);
+}
+
+.map-frame {
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(60, 40, 20, 0.12);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.basket-anim {
+  animation: slideUp 0.3s ease-out;
+}
